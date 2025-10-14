@@ -1,0 +1,26 @@
+# Entry point for service configuration
+# Files in the packages/ folder configure dependencies
+
+# Parameters that don't change between different environments
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+
+services:
+    # Default configuration for services in this file
+    _defaults:
+        autowire: true      # Automatically injects dependencies into your services
+        autoconfigure: true # Automatically registers services as commands, event subscribers, etc.
+
+    # Makes classes in src/ available as services
+    # Creates a service per class with id = fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Add more service definitions when explicit configuration is needed
+    # Note: last definitions always override previous ones
+
+

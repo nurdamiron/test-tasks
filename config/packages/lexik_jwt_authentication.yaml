@@ -1,0 +1,9 @@
+lexik_jwt_authentication:
+    secret_key: '%env(resolve:JWT_SECRET_KEY)%'
+    public_key: '%env(resolve:JWT_PUBLIC_KEY)%'
+    pass_phrase: '%env(JWT_PASSPHRASE)%'
+    token_ttl: 900  # 15 minutes (short TTL for security)
+    user_id_claim: email
+    # Security settings
+    clock_skew: 0  # No clock skew tolerance
+    allow_no_expiration: false  # Must specify expiration time

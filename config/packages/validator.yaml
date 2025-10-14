@@ -1,0 +1,13 @@
+framework:
+    validation:
+        email_validation_mode: html5
+
+        # Enables automatic mapping of validation rules
+        # For example, basic validation constraints will be inferred from Doctrine metadata
+        #auto_mapping:
+        #    App\Entity\: []
+
+when@test:
+    framework:
+        validation:
+            not_compromised_password: false
